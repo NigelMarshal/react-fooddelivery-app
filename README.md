@@ -34,13 +34,13 @@ Items which are not in stock are removed from the menu UI automatically for UX r
 
 ## Very cool! How do I get this up and running on my end?
 
-Just clone this repo
+Just clone this repo (you need Node 22.22.2+, 24.15+ or 26+)
 
 `cd` into the cloned folder
 
 run `npm install` for the dependencies
 
-and then `npm start` to boot up local server
+and then `npm start` to boot up local server at http://localhost:5173
 
 For testing, run `npm run test`
 
