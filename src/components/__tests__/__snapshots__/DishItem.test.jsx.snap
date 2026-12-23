@@ -1,0 +1,45 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Dishes should render its content details 1`] = `
+NodeList [
+  <div
+    class="py-4 flex cursor-pointer"
+    data-testid="dishItems"
+  >
+    <div
+      class="w-9/12"
+    >
+      <p
+        class="text-xl font-medium text-black semi-bold"
+      >
+         
+        Dish1
+      </p>
+      <p
+        class="text-gray pb-5"
+      >
+        Dish1 description
+      </p>
+      <p
+        class="inline-block pr-3 text-black semi-bold"
+      >
+         AED 
+        25
+         
+      </p>
+      <p
+        class="pb-5 inline-block line-through text-gray"
+      >
+        AED 
+        50
+      </p>
+    </div>
+    <div
+      class="ml-auto"
+    />
+  </div>,
+  <hr
+    class="light-gray"
+  />,
+]
+`;

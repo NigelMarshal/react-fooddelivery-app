@@ -12,9 +12,9 @@ It's a React SPA, connecting to the ChatFood testing API to emulate a food order
 
 Glad you asked!
 
-- ReactJS bootstrapped with CRA
+- ReactJS with Vite (first bootstrapped with CRA)
 - Tailwind CSS
-- Enzyme and Jest for unit testing
+- Testing Library and Vitest for unit testing
 
 ![what is it made of](https://media.giphy.com/media/ck61zO2pN8AU7CYoHj/giphy.gif)
 
