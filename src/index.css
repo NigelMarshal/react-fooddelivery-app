@@ -1,5 +1,28 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  --color-black: #071c4d;
+  --color-gray: #838da6;
+  --color-gray-light: #f4f6f9;
+  --font-body: Inter;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: initial;
+
+  /* Tailwind 2 had no teal and another shadow: these keep the stock alert as it was */
+  --color-teal-*: initial;
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -1px rgb(0 0 0 / 0.06);
+}
+
+/* Tailwind 4 changed these two defaults: keep the look of version 2 */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: #e5e7eb;
+  }
+
+  ::placeholder {
+    color: #9ca3af;
+  }
+}

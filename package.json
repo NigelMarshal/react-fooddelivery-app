@@ -18,29 +18,16 @@
     "test": "vitest",
     "lint": "eslint ."
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
     "@testing-library/react": "^11.2.6",
     "@vitejs/plugin-react": "^6.4.0",
-    "autoprefixer": "^10.7.1",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.1",
     "jsdom": "^31.3.0",
-    "postcss": "^8.5.35",
-    "tailwindcss": "^2.2.19",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
   }
