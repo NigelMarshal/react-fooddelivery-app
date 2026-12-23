@@ -14,7 +14,7 @@ Glad you asked!
 
 - ReactJS bootstrapped with CRA
 - Tailwind CSS
-- Enzyme and Jest for unit testing
+- Testing Library and Jest for unit testing
 
 ![what is it made of](https://media.giphy.com/media/ck61zO2pN8AU7CYoHj/giphy.gif)
 

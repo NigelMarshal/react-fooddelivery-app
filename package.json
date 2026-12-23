@@ -41,10 +41,6 @@
     ]
   },
   "devDependencies": {
-    "@testing-library/react": "^11.2.6",
-    "enzyme": "^3.11.0",
-    "enzyme-adapter-react-16": "^1.15.6",
-    "react-test-render": "^1.1.2",
-    "react-test-renderer": "^17.0.2"
+    "@testing-library/react": "^11.2.6"
   }
 }
