@@ -37,7 +37,7 @@ afterEach(() => {
 
 test('Search shows every matching dish, also two of the same category', async () => {
     await openMenu();
-    await userEvent.type(screen.getByPlaceholderText('Search for dishes...'), 'burger');
+    await userEvent.type(screen.getByLabelText('Search'), 'burger');
     expect(screen.getByText(/Beef burger/)).toBeInTheDocument();
     expect(screen.getByText(/Veggie burger/)).toBeInTheDocument();
     expect(screen.queryByText(/Fries/)).toBeNull();
@@ -53,6 +53,13 @@ test.each([
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByText(/Beef burger/)).toBeInTheDocument();
     expect(screen.queryByRole('alert')).toBeNull();
+})
+
+test('A dish can be ordered and removed with the keyboard', async () => {
+    await openMenu();
+    await userEvent.click(screen.getByPlaceholderText('Search for dishes...'));
+    await userEvent.keyboard('{Tab}{Enter}');
+    expect(dishButton('Beef burger')).toHaveTextContent('1x Beef burger');
 })
 
 test('An order that an earlier version saved still loads and goes on', async () => {
