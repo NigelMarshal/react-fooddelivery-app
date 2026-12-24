@@ -3,25 +3,62 @@ import userEvent from '@testing-library/user-event'
 import { vi } from 'vitest'
 import App from '../../App'
 
-const dish = (id, name, category_id) => ({
-    id, name, category_id, price: 1000, discount_rate: 0, description: '', photo: null, stock: { availability: 5 }
+const dish = (id, name, category_id, more) => ({
+    id, name, category_id, price: 1000, discount_rate: 0, description: '', photo: null, stock: { availability: 5 }, ...more
 })
+
+const menu = {
+    categories: [{ id: '1', name: 'Mains' }, { id: '2', name: 'Sides' }],
+    items: [
+        dish('1', 'Beef burger', '1', { stock: { availability: 2 } }),
+        dish('2', 'Veggie burger', '1', { price: 4749 }),
+        dish('3', 'Lamb burger', '1', { stock: { availability: 0 } }),
+        dish('4', 'Fish burger', '1', { stock: null }),
+        dish('5', 'Fries', '2', { price: 3500, discount_rate: 0.1 })
+    ]
+};
+
+const answer = (body) => ({ ok: true, json: async () => body });
+
+const openMenu = async () => {
+    vi.stubGlobal('fetch', async () => answer(menu));
+    render(<App />);
+    await screen.findByText(/Beef burger/);
+};
+
+// The button of the dish itself, not the one that removes a piece
+const dishButton = (name) => screen.getAllByTestId('dishItems').find((item) => item.textContent.includes(name));
 
 afterEach(() => {
     cleanup();
+    localStorage.clear();
     vi.unstubAllGlobals();
 });
 
 test('Search shows every matching dish, also two of the same category', async () => {
-    vi.stubGlobal('fetch', async () => ({
-        json: async () => ({
-            categories: [{ id: '1', name: 'Mains' }, { id: '2', name: 'Sides' }],
-            items: [dish('1', 'Beef burger', '1'), dish('2', 'Veggie burger', '1'), dish('3', 'Fries', '2')]
-        })
-    }));
-    render(<App />);
-    await userEvent.type(await screen.findByPlaceholderText('Search for dishes...'), 'burger');
+    await openMenu();
+    await userEvent.type(screen.getByPlaceholderText('Search for dishes...'), 'burger');
     expect(screen.getByText(/Beef burger/)).toBeInTheDocument();
     expect(screen.getByText(/Veggie burger/)).toBeInTheDocument();
     expect(screen.queryByText(/Fries/)).toBeNull();
+})
+
+test.each([
+    ['the server answers with an error', async () => ({ ok: false, status: 500, json: async () => menu })],
+    ['the visitor is offline', async () => { throw new TypeError('Failed to fetch') }]
+])('A failed load says so and can be tried again: %s', async (_, failure) => {
+    vi.stubGlobal('fetch', vi.fn(async () => answer(menu)).mockImplementationOnce(failure));
+    render(<App />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('The menu could not be loaded.');
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByText(/Beef burger/)).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).toBeNull();
+})
+
+test('An order that an earlier version saved still loads and goes on', async () => {
+    localStorage.setItem('Veggie burger', '2');
+    await openMenu();
+    expect(dishButton('Veggie burger')).toHaveTextContent('2x Veggie burger');
+    await userEvent.click(dishButton('Veggie burger'));
+    expect(localStorage.getItem('Veggie burger')).toBe('3');
 })
