@@ -26,7 +26,7 @@ I used Tailwind CSS to rapidly create component styling as it is quite flexible 
 
 I've also used the latest React Hooks for state management as well as custom hooks for local storage.
 
-Speaking of local storage, the user selected dishes persist through local storage like a shopping cart and can be cleared on click of the back arrow to start over again. Depending on the stock availability, the number of dishes are capped so as to not go over the order limit and give chefs a heart attack. An alert pops up for the respective item if the user places an order limit exceeding the available stock inventory.
+Speaking of local storage, the user selected dishes persist through local storage like a shopping cart and can be cleared on click of the back arrow to start over again (it asks first). The minus next to an ordered dish removes one piece, and the total of the order shows at the top. Depending on the stock availability, the number of dishes are capped so as to not go over the order limit and give chefs a heart attack. An alert pops up for the respective item if the user places an order limit exceeding the available stock inventory.
 
 Items which are not in stock are removed from the menu UI automatically for UX reasons (based on my shameless interactions with multiple food ordering apps) and items with a discount are displayed with a price comparison. The user can also search and filter out the dishes they crave.
 
