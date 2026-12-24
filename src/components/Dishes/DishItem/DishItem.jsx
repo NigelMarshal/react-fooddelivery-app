@@ -1,42 +1,30 @@
 import './DishItem.css';
 import React, { useState } from 'react'
 import StockAlert from '../../StockAlert/StockAlert'
-import useLocalStorage from '../../../hooks/useLocalStorage'
 
-const DishItem = ({ menuItems }) => {
+const DishItem = ({ menuItems, amount, onAmountChange }) => {
+    //Notifies when you've hit the order/inventory limit
+    const [limitReached, setLimitReached] = useState(false);
 
-    const [selected, setSelected] = useState();
-    const [selectedCount, setSelectedCount] = useLocalStorage(menuItems.name, 0);
-    const [isOpen, setIsOpen] = useState(false);
-
-    const handleMenuItem = () => {
-        //On click toggle selector
-        setSelected(true);
-        //Per click, this goes down until it runs out for that item
-        if (menuItems.dishesInStock) {
-            menuItems.dishesInStock -= 1;
-            setSelectedCount(selectedCount + 1)
-        }
-        //Toggle a modal that notifies when you've hit the order/inventory limit
-        if (menuItems.dishesInStock === 0) {
-            togglePopup();
+    const addOne = () => {
+        if (amount < menuItems.stock.availability) {
+            onAmountChange(amount + 1);
+        } else {
+            setLimitReached(true);
         }
     }
 
-    const togglePopup = () => {
-        setIsOpen(!isOpen);
-    }
     return (
         <>
             {/* Check for inventory/cart status */}
-            {isOpen && <StockAlert />}
-            <button type="button" className={selected || selectedCount > 0 ? "py-4 flex w-full text-left dish__item--selected cursor-pointer" : "py-4 flex w-full text-left cursor-pointer"}
-                onClick={handleMenuItem}
+            {limitReached && <StockAlert />}
+            <button type="button" className={amount > 0 ? "py-4 flex w-full text-left dish__item--selected cursor-pointer" : "py-4 flex w-full text-left cursor-pointer"}
+                onClick={addOne}
                 data-testid="dishItems"
             >
                 <span className="block w-9/12">
                     {/* Display the counter for each selected dish */}
-                    <span className="block text-xl font-medium text-black semi-bold">{(selectedCount !== 0) && `${selectedCount}x`} {menuItems.name}</span>
+                    <span className="block text-xl font-medium text-black semi-bold">{amount > 0 && `${amount}x`} {menuItems.name}</span>
                     <span className="block text-gray pb-5">{menuItems.description}</span>
                     {/* Calculating price and conditionally rendering the discount. 
                     Prices are rounded off to the nearest integer */}

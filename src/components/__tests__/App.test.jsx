@@ -69,10 +69,39 @@ test('A dish can be ordered and removed with the keyboard', async () => {
     expect(dishButton('Beef burger')).toHaveTextContent('1x Beef burger');
 })
 
+test('The limit message comes with the first refused piece and stays', async () => {
+    await openMenu();
+    await userEvent.click(dishButton('Beef burger'));
+    await userEvent.click(dishButton('Beef burger'));
+    expect(screen.queryByRole('alert')).toBeNull();
+    for (let refused = 0; refused < 2; refused++) {
+        await userEvent.click(dishButton('Beef burger'));
+        expect(dishButton('Beef burger')).toHaveTextContent('2x Beef burger');
+        expect(screen.getByRole('alert')).toBeInTheDocument();
+    }
+})
+
 test('An order that an earlier version saved still loads and goes on', async () => {
     localStorage.setItem('Veggie burger', '2');
     await openMenu();
     expect(dishButton('Veggie burger')).toHaveTextContent('2x Veggie burger');
     await userEvent.click(dishButton('Veggie burger'));
     expect(localStorage.getItem('Veggie burger')).toBe('3');
+})
+
+test('A saved order never goes above the stock of today', async () => {
+    localStorage.setItem('Beef burger', '5');
+    await openMenu();
+    await userEvent.click(dishButton('Beef burger'));
+    expect(dishButton('Beef burger')).toHaveTextContent('2x Beef burger');
+})
+
+test('Each dish stands under its own category, also when a category id is skipped', async () => {
+    vi.stubGlobal('fetch', async () => answer({
+        categories: [{ id: '1', name: 'Mains' }, { id: '4', name: 'Salads' }],
+        items: [dish('1', 'Beef burger', '1'), dish('2', 'Italian salad', '4')]
+    }));
+    render(<App />);
+    await screen.findByText(/Italian salad/);
+    expect(screen.getByTestId('dishes')).toHaveTextContent(/Mains.*Beef burger.*Salads.*Italian salad/);
 })

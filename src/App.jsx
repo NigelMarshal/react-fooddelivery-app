@@ -4,16 +4,16 @@ import Search from "./components/Search/Search";
 import Header from "./components/Header/Header";
 import Dishes from "./components/Dishes/Dishes";
 import LoadingSpinner from "./components/LoadingSpinner/LoadingSpinner";
+import useOrder from "./hooks/useOrder";
 
 const App = () => {
-  const [menuItems, setMenuData] = useState([]);
+  const [menuItems, setMenuItems] = useState([]);
   const [menuCategories, setMenuCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [separatedCategories, setSeparatedCategories] = useState([]);
-  const [searching, setSearching] = useState(false);
-  const [searchResult, setSearchResults] = useState([]);
+  const [query, setQuery] = useState("");
+  const [order, setAmount] = useOrder();
 
   //API Call
   useEffect(() => {
@@ -24,26 +24,10 @@ const App = () => {
           "https://raw.githubusercontent.com/NigelMarshal/nigelmarshal.github.io/master/static/apis/food-delivery-app.json";
         const response = await fetch(url, { signal: request.signal });
         if (!response.ok) throw new Error(`The menu answered ${response.status}`);
-        let dishes = await response.json();
-
-        let category = {};
+        const { items, categories } = await response.json();
         //Sold-out dishes are left out of the menu and of the search
-        const inStock = dishes.items.filter((e) => e.stock && e.stock.availability);
-        inStock.forEach((e) => {
-          //Matching menu item with its respective category
-          if (typeof category[e.category_id] != "object")
-            category[e.category_id] = [];
-          category[e.category_id].push(e);
-          //Tracking stock qty to prevent over ordering
-          e.dishesInStock = e.stock.availability;
-          //Get value from local Storage if available (Value depending on how many items user added to cart)
-          e.dishesInStock = localStorage.getItem(e.name)
-            ? e.dishesInStock - localStorage.getItem(e.name)
-            : e.dishesInStock;
-        });
-        setMenuData(inStock);
-        setMenuCategories(dishes.categories);
-        setSeparatedCategories(category);
+        setMenuItems(items.filter((dish) => dish.stock && dish.stock.availability));
+        setMenuCategories(categories);
       } catch (error) {
         if (request.signal.aborted) return;
         console.log(error);
@@ -83,29 +67,23 @@ const App = () => {
     );
   }
 
-  //Search dishes
-  const searchHandler = (e) => {
-    let currValue = e.target.value;
-    currValue.length > 0 ? setSearching(true) : setSearching(false);
-    const matches = Object.values(separatedCategories)
-      .flat()
-      .filter((dish) =>
-        dish.name.toLowerCase().includes(currValue.toLowerCase())
-      );
-    setSearchResults(matches);
-  };
+  //A saved order can be larger than the stock of today
+  const amountOf = (dish) =>
+    Math.min(order[dish.name] || 0, dish.stock.availability);
 
   return (
     <div className="App">
       <Header />
-      <Search placeholder="Search for dishes..." handleSearch={searchHandler} />
+      <Search
+        placeholder="Search for dishes..."
+        handleSearch={(e) => setQuery(e.target.value)}
+      />
       <Dishes
         menuItems={menuItems}
         menuCategories={menuCategories}
-        searching={searching}
-        searchResult={searchResult}
-        setSeparatedCategories={setSeparatedCategories}
-        separatedCategories={separatedCategories}
+        query={query}
+        amountOf={amountOf}
+        setAmount={setAmount}
       />
     </div>
   );
