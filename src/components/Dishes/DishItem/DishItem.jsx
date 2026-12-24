@@ -25,8 +25,6 @@ const DishItem = ({ menuItems, amount, onAmountChange }) => {
 
     return (
         <>
-            {/* Check for inventory/cart status */}
-            {limitReached && <StockAlert />}
             <div className="relative">
                 <button type="button" ref={dishButton} className={amount > 0 ? "py-4 flex w-full text-left dish__item--selected cursor-pointer" : "py-4 flex w-full text-left cursor-pointer"}
                     onClick={addOne}
@@ -60,6 +58,8 @@ const DishItem = ({ menuItems, amount, onAmountChange }) => {
                     </button>
                 }
             </div>
+            {/* The message stands below the dish: above it, it would move the minus away under a second tap */}
+            {limitReached && <StockAlert />}
             <hr className="light-gray" />
         </>
     )
