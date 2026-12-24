@@ -51,11 +51,13 @@ const App = () => {
 
   if (loadFailed) {
     return (
-      <div className="container mx-auto pt-8">
+      <main className="container mx-auto pt-8">
         <div className="max-w-screen-sm mx-auto px-10">
-          <p className="pb-5 text-2xl font-semibold" role="alert">
-            The menu could not be loaded.
-          </p>
+          <div role="alert">
+            <h1 className="pb-5 text-2xl font-semibold">
+              The menu could not be loaded.
+            </h1>
+          </div>
           <button
             type="button"
             className="border-2 rounded-md px-4 py-2 cursor-pointer"
@@ -64,7 +66,7 @@ const App = () => {
             Try again
           </button>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -82,17 +84,20 @@ const App = () => {
         hasOrder={menuItems.some((dish) => amountOf(dish) > 0)}
         total={Math.round(total * 100) / 100}
       />
-      <Search
-        placeholder="Search for dishes..."
-        handleSearch={(e) => setQuery(e.target.value)}
-      />
-      <Dishes
-        menuItems={menuItems}
-        menuCategories={menuCategories}
-        query={query}
-        amountOf={amountOf}
-        setAmount={setAmount}
-      />
+      <main>
+        <h1 className="sr-only">Order food</h1>
+        <Search
+          placeholder="Search for dishes..."
+          handleSearch={(e) => setQuery(e.target.value)}
+        />
+        <Dishes
+          menuItems={menuItems}
+          menuCategories={menuCategories}
+          query={query}
+          amountOf={amountOf}
+          setAmount={setAmount}
+        />
+      </main>
     </div>
   );
 };

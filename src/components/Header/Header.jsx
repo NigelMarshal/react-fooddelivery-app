@@ -8,7 +8,7 @@ const Header = ({ hasOrder, total }) => {
     }
 
     return (
-        <div className="container mx-auto pt-6" data-testid="header">
+        <header className="container mx-auto pt-6" data-testid="header">
             <div className="flex justify-left max-w-screen-sm mx-auto px-10">
                 <button type="button" className="p-2 -m-2 cursor-pointer" aria-label="Clear the order" title="Clear the order" onClick={resetSelections}>
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -17,7 +17,7 @@ const Header = ({ hasOrder, total }) => {
                 </button>
                 {hasOrder && <p className="ml-auto font-medium text-black">Total: AED {total}</p>}
             </div>
-        </div>
+        </header>
 
     );
 }

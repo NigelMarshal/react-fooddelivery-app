@@ -3,7 +3,7 @@
 
 @theme {
   --color-black: #071c4d;
-  --color-gray: #838da6;
+  --color-gray: #6e768b;
   --color-gray-light: #f4f6f9;
   --font-body: Inter;
   --text-2xl: 1.625rem;
@@ -23,6 +23,6 @@
   }
 
   ::placeholder {
-    color: #9ca3af;
+    color: var(--color-gray);
   }
 }
