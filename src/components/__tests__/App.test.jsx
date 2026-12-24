@@ -43,6 +43,13 @@ test('Search shows every matching dish, also two of the same category', async ()
     expect(screen.queryByText(/Fries/)).toBeNull();
 })
 
+test('Sold-out dishes are not in the menu and not in the search', async () => {
+    await openMenu();
+    expect(screen.queryByText(/Lamb burger|Fish burger/)).toBeNull();
+    await userEvent.type(screen.getByPlaceholderText('Search for dishes...'), 'burger');
+    expect(screen.queryByText(/Lamb burger|Fish burger/)).toBeNull();
+})
+
 test.each([
     ['the server answers with an error', async () => ({ ok: false, status: 500, json: async () => menu })],
     ['the visitor is offline', async () => { throw new TypeError('Failed to fetch') }]

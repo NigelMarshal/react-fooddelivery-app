@@ -11,11 +11,9 @@ const Dishes = ({ menuCategories, separatedCategories, searching, searchResult }
             Object.keys(separatedCategories).forEach((outer, i) => {
                 menuContent.push(<h2 key={i} className="font-semibold text-2xl pt-3">{menuCategories[outer - 1].name}</h2>);
                 separatedCategories[outer].forEach((inner, j) => {
-                    //Only display items which are in stock
-                    if (inner.stock && inner.stock.availability)
-                        menuContent.push((
-                            <DishItem key={uuid()} menuItems={inner} />
-                        ));
+                    menuContent.push((
+                        <DishItem key={uuid()} menuItems={inner} />
+                    ));
                 });
             });
         }

@@ -27,19 +27,21 @@ const App = () => {
         let dishes = await response.json();
 
         let category = {};
-        dishes.items.forEach((e) => {
+        //Sold-out dishes are left out of the menu and of the search
+        const inStock = dishes.items.filter((e) => e.stock && e.stock.availability);
+        inStock.forEach((e) => {
           //Matching menu item with its respective category
           if (typeof category[e.category_id] != "object")
             category[e.category_id] = [];
           category[e.category_id].push(e);
           //Tracking stock qty to prevent over ordering
-          e.dishesInStock = e.stock ? e.stock.availability : 0;
+          e.dishesInStock = e.stock.availability;
           //Get value from local Storage if available (Value depending on how many items user added to cart)
           e.dishesInStock = localStorage.getItem(e.name)
             ? e.dishesInStock - localStorage.getItem(e.name)
             : e.dishesInStock;
         });
-        setMenuData(dishes.items);
+        setMenuData(inStock);
         setMenuCategories(dishes.categories);
         setSeparatedCategories(category);
       } catch (error) {
