@@ -2,7 +2,8 @@ import { Rings } from "react-loader-spinner";
 
 function LoadingSpinner() {
   return (
-    <div className="container mx-auto pt-8">
+    <main className="container mx-auto pt-8">
+      <h1 className="sr-only">Loading the menu</h1>
       <div className="justify-left max-w-screen-sm mx-auto p-8 ">
         <Rings
           color="#1258fe"
@@ -10,7 +11,7 @@ function LoadingSpinner() {
           width={400}
         />
       </div>
-    </div>
+    </main>
 
   )
 }
