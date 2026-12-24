@@ -10,5 +10,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/setupTests.js',
+    // Node cannot load the spinner package as it is, so Vite transforms it
+    server: { deps: { inline: ['react-loader-spinner'] } },
   },
 });
