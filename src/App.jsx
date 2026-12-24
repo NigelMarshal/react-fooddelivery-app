@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import "./App.css";
 import Search from "./components/Search/Search";
 import Header from "./components/Header/Header";
 import Dishes from "./components/Dishes/Dishes";
