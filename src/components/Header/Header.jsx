@@ -1,10 +1,12 @@
 import React from 'react';
 
-const resetSelections = () => {
-    window.localStorage.clear();
-    window.location.reload();
-}
-const Header = () => {
+const Header = ({ hasOrder, total }) => {
+    const resetSelections = () => {
+        if (hasOrder && !window.confirm('Clear the whole order?')) return;
+        window.localStorage.clear();
+        window.location.reload();
+    }
+
     return (
         <div className="container mx-auto pt-6" data-testid="header">
             <div className="flex justify-left max-w-screen-sm mx-auto px-10">
@@ -13,6 +15,7 @@ const Header = () => {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                     </svg>
                 </button>
+                {hasOrder && <p className="ml-auto font-medium text-black">Total: AED {total}</p>}
             </div>
         </div>
 

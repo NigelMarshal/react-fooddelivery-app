@@ -67,9 +67,12 @@ test('A dish can be ordered and removed with the keyboard', async () => {
     await userEvent.click(screen.getByPlaceholderText('Search for dishes...'));
     await userEvent.keyboard('{Tab}{Enter}');
     expect(dishButton('Beef burger')).toHaveTextContent('1x Beef burger');
+    await userEvent.keyboard('{Tab}{Enter}');
+    expect(dishButton('Beef burger')).not.toHaveTextContent('1x');
+    expect(dishButton('Beef burger')).toHaveFocus();
 })
 
-test('The limit message comes with the first refused piece and stays', async () => {
+test('The limit message comes with the first refused piece and stays until one is removed', async () => {
     await openMenu();
     await userEvent.click(dishButton('Beef burger'));
     await userEvent.click(dishButton('Beef burger'));
@@ -79,6 +82,9 @@ test('The limit message comes with the first refused piece and stays', async () 
         expect(dishButton('Beef burger')).toHaveTextContent('2x Beef burger');
         expect(screen.getByRole('alert')).toBeInTheDocument();
     }
+    await userEvent.click(screen.getByRole('button', { name: 'Remove one Beef burger' }));
+    expect(dishButton('Beef burger')).toHaveTextContent('1x Beef burger');
+    expect(screen.queryByRole('alert')).toBeNull();
 })
 
 test('An order that an earlier version saved still loads and goes on', async () => {
@@ -94,6 +100,43 @@ test('A saved order never goes above the stock of today', async () => {
     await openMenu();
     await userEvent.click(dishButton('Beef burger'));
     expect(dishButton('Beef burger')).toHaveTextContent('2x Beef burger');
+})
+
+test('The total adds up the prices the menu shows', async () => {
+    await openMenu();
+    expect(screen.queryByText(/Total/)).toBeNull();
+    for (let i = 0; i < 3; i++) await userEvent.click(dishButton('Veggie burger'));
+    await userEvent.click(dishButton('Fries'));
+    // 3 x 47.49 and 1 x 32 (35 less 10%, rounded)
+    expect(screen.getByText('Total: AED 174.47')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Remove one Fries' }));
+    expect(screen.getByText('Total: AED 142.47')).toBeInTheDocument();
+})
+
+test('The arrow asks before it clears an order', async () => {
+    const reload = vi.fn();
+    const confirm = vi.fn(() => false);
+    await openMenu();
+    vi.stubGlobal('location', { reload });
+    vi.stubGlobal('confirm', confirm);
+    await userEvent.click(dishButton('Fries'));
+    await userEvent.click(screen.getByRole('button', { name: 'Clear the order' }));
+    expect(confirm).toHaveBeenCalledOnce();
+    expect(localStorage.getItem('Fries')).toBe('1');
+    expect(reload).not.toHaveBeenCalled();
+    confirm.mockReturnValue(true);
+    await userEvent.click(screen.getByRole('button', { name: 'Clear the order' }));
+    expect(localStorage.getItem('Fries')).toBeNull();
+    expect(reload).toHaveBeenCalledOnce();
+})
+
+test('The arrow does not ask when there is no order', async () => {
+    const confirm = vi.fn();
+    await openMenu();
+    vi.stubGlobal('location', { reload: vi.fn() });
+    vi.stubGlobal('confirm', confirm);
+    await userEvent.click(screen.getByRole('button', { name: 'Clear the order' }));
+    expect(confirm).not.toHaveBeenCalled();
 })
 
 test('Each dish stands under its own category, also when a category id is skipped', async () => {

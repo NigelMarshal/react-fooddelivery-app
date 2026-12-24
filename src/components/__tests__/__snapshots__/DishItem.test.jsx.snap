@@ -2,43 +2,47 @@
 
 exports[`Dishes should render its content details 1`] = `
 NodeList [
-  <button
-    class="py-4 flex w-full text-left cursor-pointer"
-    data-testid="dishItems"
-    type="button"
+  <div
+    class="relative"
   >
-    <span
-      class="block w-9/12"
+    <button
+      class="py-4 flex w-full text-left cursor-pointer"
+      data-testid="dishItems"
+      type="button"
     >
       <span
-        class="block text-xl font-medium text-black semi-bold"
+        class="block w-9/12"
       >
-         
-        Dish1
+        <span
+          class="block text-xl font-medium text-black semi-bold"
+        >
+           
+          Dish1
+        </span>
+        <span
+          class="block text-gray pb-5"
+        >
+          Dish1 description
+        </span>
+        <span
+          class="inline-block pr-3 text-black semi-bold"
+        >
+           AED 
+          25
+           
+        </span>
+        <span
+          class="pb-5 inline-block line-through text-gray"
+        >
+          AED 
+          50
+        </span>
       </span>
       <span
-        class="block text-gray pb-5"
-      >
-        Dish1 description
-      </span>
-      <span
-        class="inline-block pr-3 text-black semi-bold"
-      >
-         AED 
-        25
-         
-      </span>
-      <span
-        class="pb-5 inline-block line-through text-gray"
-      >
-        AED 
-        50
-      </span>
-    </span>
-    <span
-      class="block ml-auto"
-    />
-  </button>,
+        class="block ml-auto"
+      />
+    </button>
+  </div>,
   <hr
     class="light-gray"
   />,

@@ -5,6 +5,7 @@ import Header from "./components/Header/Header";
 import Dishes from "./components/Dishes/Dishes";
 import LoadingSpinner from "./components/LoadingSpinner/LoadingSpinner";
 import useOrder from "./hooks/useOrder";
+import dishPrice from "./dishPrice";
 
 const App = () => {
   const [menuItems, setMenuItems] = useState([]);
@@ -70,10 +71,17 @@ const App = () => {
   //A saved order can be larger than the stock of today
   const amountOf = (dish) =>
     Math.min(order[dish.name] || 0, dish.stock.availability);
+  const total = menuItems.reduce(
+    (sum, dish) => sum + amountOf(dish) * dishPrice(dish),
+    0
+  );
 
   return (
     <div className="App">
-      <Header />
+      <Header
+        hasOrder={menuItems.some((dish) => amountOf(dish) > 0)}
+        total={Math.round(total * 100) / 100}
+      />
       <Search
         placeholder="Search for dishes..."
         handleSearch={(e) => setQuery(e.target.value)}
