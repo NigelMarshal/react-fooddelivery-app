@@ -49,16 +49,12 @@ const App = () => {
   const searchHandler = (e) => {
     let currValue = e.target.value;
     currValue.length > 0 ? setSearching(true) : setSearching(false);
-    let category = {};
-    let separatedCategoriesCopy = { ...separatedCategories };
-    Object.keys(separatedCategoriesCopy).forEach((outer) => {
-      separatedCategoriesCopy[outer].forEach((inner) => {
-        if (inner.name.toLowerCase().includes(currValue.toLowerCase())) {
-          category[inner.category_id] = inner;
-        }
-      });
-    });
-    setSearchResults(category);
+    const matches = Object.values(separatedCategories)
+      .flat()
+      .filter((dish) =>
+        dish.name.toLowerCase().includes(currValue.toLowerCase())
+      );
+    setSearchResults(matches);
   };
 
   return (
