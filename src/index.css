@@ -1,11 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import "@fontsource-variable/inter";
 @import "tailwindcss";
 
 @theme {
   --color-black: #071c4d;
   --color-gray: #6e768b;
   --color-gray-light: #f4f6f9;
-  --font-body: Inter;
+  --font-body: "Inter Variable";
   --text-2xl: 1.625rem;
   --text-2xl--line-height: initial;
 
